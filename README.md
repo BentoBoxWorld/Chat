@@ -33,6 +33,8 @@ These need PlaceholderAPI. Replace `[gamemode]` with the game mode's name in low
 * `%[gamemode]_chat_team_on%` - whether the player has team chat on
 * `%[gamemode]_chat_island_on%` - whether the player has island chat on for the island they are standing on
 
+Team chat is a single toggle shared by all game modes, so `%[gamemode]_chat_team_on%` shows `On` for every game mode where the player is in a team.
+
 They show `On` or `Off` in the player's language. The text can be changed in the locale files.
 
 ## Configuration
