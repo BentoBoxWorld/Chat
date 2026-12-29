@@ -185,6 +185,15 @@ class ChatTest extends CommonTestSetup {
     }
 
     @Test
+    void islandChatPlaceholder_offlinePlayer_isOff() {
+        ChatListener listener = enablePlaceholders();
+        listener.toggleIslandChat(island, player);
+        when(player.isOnline()).thenReturn(false);
+
+        assertEquals(OFF, replace("chat_island_on", User.getInstance(player)));
+    }
+
+    @Test
     void placeholders_noUser_areEmpty() {
         enablePlaceholders();
 
