@@ -14,6 +14,9 @@ chat:
       spy-on: "<green>Surveillance des chats d'équipe activée.</green>"
       spy-off: "<red>Surveillance des chats d'équipe désactivée.</red>"
       syntax: "<red>[team-chat-spy]</red> <green>[name]</green><dark_gray>:</dark_gray> <white>[message]</white>"
+  placeholders:
+    chat-on: "Activé"
+    chat-off: "Désactivé"
   island-chat:
     description: "activer/désactiver le chat d'île"
     island-on: "<green>Chat d'île activé.</green>"

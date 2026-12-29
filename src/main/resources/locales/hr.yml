@@ -14,6 +14,9 @@ chat:
       spy-on: <green>Praćenje timskog chata uključeno.</green>
       spy-off: <red>Praćenje timskog chata isključeno.</red>
       syntax: <red>[team-chat-spy]</red> <green>[name]</green><dark_gray>:</dark_gray> <white>[message]</white>
+  placeholders:
+    chat-on: "Uključen"
+    chat-off: "Isključen"
   island-chat:
     description: "uključuje/isključuje chat otoka"
     island-on: <green>Chat otoka uključen.</green>

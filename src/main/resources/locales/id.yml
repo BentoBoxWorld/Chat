@@ -14,6 +14,9 @@ chat:
       spy-on: <green>Pengawasan percakapan tim dinyalakan.</green>
       spy-off: <red>Pengawasan percakapan tim dimatikan.</red>
       syntax: <red>[team-chat-spy]</red> <green>[name]</green><dark_gray>:</dark_gray> <white>[message]</white>
+  placeholders:
+    chat-on: "Nyala"
+    chat-off: "Mati"
   island-chat:
     description: "nyala/matikan percakapan pulau"
     island-on: <green>Percakapan pulau dinyalakan.</green>

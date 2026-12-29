@@ -14,6 +14,9 @@ chat:
       spy-on: <green>Стеження за командним чатом увімкнено.</green>
       spy-off: <red>Стеження за командним чатом вимкнено.</red>
       syntax: <red>[team-chat-spy]</red> <green>[name]</green><dark_gray>:</dark_gray> <white>[message]</white>
+  placeholders:
+    chat-on: "Увімкнено"
+    chat-off: "Вимкнено"
   island-chat:
     description: "вмикає/вимикає чат острова"
     island-on: <green>Чат острова увімкнено.</green>

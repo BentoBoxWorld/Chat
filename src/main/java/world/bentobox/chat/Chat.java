@@ -14,6 +14,7 @@ import org.bukkit.event.player.AsyncPlayerChatEvent;
 import world.bentobox.bentobox.api.addons.Addon;
 import world.bentobox.bentobox.api.addons.GameModeAddon;
 import world.bentobox.bentobox.api.configuration.Config;
+import world.bentobox.bentobox.api.user.User;
 import world.bentobox.chat.commands.admin.AdminIslandChatSpyCommand;
 import world.bentobox.chat.commands.admin.AdminTeamChatSpyCommand;
 import world.bentobox.chat.commands.island.IslandChatCommand;
@@ -64,6 +65,31 @@ public class Chat extends Addon {
 
         // Register request handlers
         registerRequestHandler(new IsTeamChatHandler(this));
+
+        registerPlaceholders();
+    }
+
+    void registerPlaceholders() {
+        getPlugin().getAddonsManager().getGameModeAddons().forEach(gameModeAddon -> {
+            if (settings.getTeamChatGamemodes().contains(gameModeAddon.getDescription().getName())) {
+                getPlugin().getPlaceholdersManager().registerPlaceholder(gameModeAddon, "chat_team_on",
+                        "Whether the player has team chat on or off",
+                        user -> user == null ? "" : getStatus(user, listener.isTeamChat(user.getUniqueId())
+                                && getIslands().inTeam(gameModeAddon.getOverWorld(), user.getUniqueId())));
+            }
+
+            if (settings.getIslandChatGamemodes().contains(gameModeAddon.getDescription().getName())) {
+                getPlugin().getPlaceholdersManager().registerPlaceholder(gameModeAddon, "chat_island_on",
+                        "Whether the player has island chat on or off for the island they are standing on",
+                        user -> user == null ? "" : getStatus(user, user.isOnline()
+                                && gameModeAddon.inWorld(user.getWorld())
+                                && listener.getActiveIslandChat(user.getPlayer()).isPresent()));
+            }
+        });
+    }
+
+    private String getStatus(User user, boolean on) {
+        return user.getTranslation(on ? "chat.placeholders.chat-on" : "chat.placeholders.chat-off");
     }
 
     private void setupCommands() {

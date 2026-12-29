@@ -2,18 +2,29 @@ package world.bentobox.chat;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 import org.bukkit.World;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 
 import world.bentobox.bentobox.api.addons.AddonDescription;
 import world.bentobox.bentobox.api.addons.GameModeAddon;
+import world.bentobox.bentobox.api.placeholders.PlaceholderReplacer;
+import world.bentobox.bentobox.api.user.User;
+import world.bentobox.bentobox.managers.PlaceholdersManager;
+import world.bentobox.chat.listeners.ChatListener;
 
 class ChatTest extends CommonTestSetup {
 
@@ -101,5 +112,94 @@ class ChatTest extends CommonTestSetup {
         assertEquals(2, result.size());
         assertTrue(result.contains(bskyblockOverWorld));
         assertTrue(result.contains(acidOverWorld));
+    }
+
+    private static final String ON = "chat.placeholders.chat-on";
+    private static final String OFF = "chat.placeholders.chat-off";
+
+    private ChatListener enablePlaceholders() {
+        ChatListener listener = new ChatListener(addon);
+        WhiteBox.setInternalState(chat, "listener", listener);
+        when(settings.getTeamChatGamemodes()).thenReturn(List.of("BSkyBlock"));
+        when(settings.getIslandChatGamemodes()).thenReturn(List.of("BSkyBlock"));
+        when(im.getIslandAt(any())).thenReturn(Optional.of(island));
+        when(im.inTeam(bskyblockOverWorld, uuid)).thenReturn(true);
+        when(bskyblock.inWorld(world)).thenReturn(true);
+        when(player.isOnline()).thenReturn(true);
+        chat.registerPlaceholders();
+        return listener;
+    }
+
+    private String replace(String placeholder, User user) {
+        ArgumentCaptor<PlaceholderReplacer> captor = ArgumentCaptor.forClass(PlaceholderReplacer.class);
+        verify(plugin.getPlaceholdersManager()).registerPlaceholder(eq(bskyblock), eq(placeholder), anyString(),
+                captor.capture());
+        return captor.getValue().onReplace(user);
+    }
+
+    @Test
+    void teamChatPlaceholder_followsToggle() {
+        ChatListener listener = enablePlaceholders();
+        assertEquals(OFF, replace("chat_team_on", User.getInstance(player)));
+
+        listener.togglePlayerTeamChat(uuid);
+
+        assertEquals(ON, replace("chat_team_on", User.getInstance(player)));
+    }
+
+    @Test
+    void teamChatPlaceholder_noTeamInGameMode_isOff() {
+        ChatListener listener = enablePlaceholders();
+        listener.togglePlayerTeamChat(uuid);
+        when(im.inTeam(bskyblockOverWorld, uuid)).thenReturn(false);
+
+        assertEquals(OFF, replace("chat_team_on", User.getInstance(player)));
+    }
+
+    @Test
+    void islandChatPlaceholder_followsToggle() {
+        ChatListener listener = enablePlaceholders();
+        assertEquals(OFF, replace("chat_island_on", User.getInstance(player)));
+
+        listener.toggleIslandChat(island, player);
+
+        assertEquals(ON, replace("chat_island_on", User.getInstance(player)));
+    }
+
+    @Test
+    void islandChatPlaceholder_awayFromIsland_isOff() {
+        ChatListener listener = enablePlaceholders();
+        listener.toggleIslandChat(island, player);
+        when(im.getIslandAt(any())).thenReturn(Optional.empty());
+
+        assertEquals(OFF, replace("chat_island_on", User.getInstance(player)));
+    }
+
+    @Test
+    void islandChatPlaceholder_otherGameMode_isOff() {
+        ChatListener listener = enablePlaceholders();
+        listener.toggleIslandChat(island, player);
+        when(bskyblock.inWorld(world)).thenReturn(false);
+
+        assertEquals(OFF, replace("chat_island_on", User.getInstance(player)));
+    }
+
+    @Test
+    void placeholders_noUser_areEmpty() {
+        enablePlaceholders();
+
+        assertEquals("", replace("chat_team_on", null));
+        assertEquals("", replace("chat_island_on", null));
+    }
+
+    @Test
+    void placeholders_gameModeNotListed_notRegistered() {
+        when(settings.getTeamChatGamemodes()).thenReturn(List.of("AcidIsland"));
+        when(settings.getIslandChatGamemodes()).thenReturn(List.of("AcidIsland"));
+
+        chat.registerPlaceholders();
+
+        PlaceholdersManager phm = plugin.getPlaceholdersManager();
+        verify(phm, never()).registerPlaceholder(any(), anyString(), anyString(), any());
     }
 }

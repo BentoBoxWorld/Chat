@@ -14,6 +14,9 @@ chat:
       spy-on: <green>Team chat spy on.</green>
       spy-off: <red>Team chat spy off.</red>
       syntax: <red>[team-chat-spy]</red> <green>[name]</green><dark_gray>:</dark_gray> <white>[message]</white>
+  placeholders:
+    chat-on: "On"
+    chat-off: "Off"
   island-chat:
     description: "toggles island chat on/off"
     island-on: <green>Island chat on.</green>
