@@ -14,6 +14,9 @@ chat:
       spy-on: <green>Csapat chat kémkedés be.</green>
       spy-off: <red>Csapat chat kémkedés ki.</red>
       syntax: <red>[team-chat-spy]</red> <green>[name]</green><dark_gray>:</dark_gray> <white>[message]</white>
+  placeholders:
+    chat-on: "Be"
+    chat-off: "Ki"
   island-chat:
     description: sziget chat állítása be/ki
     island-on: <green>Sziget chat be.</green>

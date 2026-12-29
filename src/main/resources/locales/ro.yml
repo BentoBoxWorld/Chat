@@ -14,6 +14,9 @@ chat:
       spy-on: <green>Spion chat de echipă activat.</green>
       spy-off: <red>Spion chat de echipă dezactivat.</red>
       syntax: <red>[team-chat-spy]</red> <green>[name]</green><dark_gray>:</dark_gray> <white>[message]</white>
+  placeholders:
+    chat-on: "Activat"
+    chat-off: "Dezactivat"
   island-chat:
     description: "activează/dezactivează chat-ul de insulă"
     island-on: <green>Chat de insulă activat.</green>

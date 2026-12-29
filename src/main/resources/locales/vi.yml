@@ -14,6 +14,9 @@ chat:
       spy-on: <green>Đã bật giám sát chat đội.</green>
       spy-off: <red>Đã tắt giám sát chat đội.</red>
       syntax: <red>[team-chat-spy]</red> <green>[name]</green><dark_gray>:</dark_gray> <white>[message]</white>
+  placeholders:
+    chat-on: "Bật"
+    chat-off: "Tắt"
   island-chat:
     description: bật/tắt chat đảo
     island-on: <green>Đã bật chat đảo.</green>

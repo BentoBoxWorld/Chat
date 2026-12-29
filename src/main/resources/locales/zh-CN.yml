@@ -14,6 +14,9 @@ chat:
       spy-on: <green>团队聊天偷听已开启.</green>
       spy-off: <red>团队聊天偷听已关闭.</red>
       syntax: <red>[team-chat-spy]</red> <green>[name]</green><dark_gray>:</dark_gray> <white>[message]</white>
+  placeholders:
+    chat-on: "已开启"
+    chat-off: "已关闭"
   island-chat:
     description: "切换岛屿聊天开闭"
     island-on: <green>岛屿聊天已开启.</green>

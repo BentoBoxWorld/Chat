@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 
@@ -94,10 +95,7 @@ public class ChatListener implements Listener, EventExecutor {
         }
 
         // Island chat - uses physical location, only meaningful if player is on an island
-        Island island = addon.getIslands().getIslandAt(p.getLocation())
-                .filter(islandChatters.keySet()::contains)
-                .filter(i -> islandChatters.get(i).contains(p))
-                .orElse(null);
+        Island island = getActiveIslandChat(p).orElse(null);
         if (island != null) {
             handled = true;
             islandChat(island, p, message);
@@ -211,6 +209,17 @@ public class ChatListener implements Listener, EventExecutor {
             return false;
         }
         return this.islandChatters.values().stream().anyMatch(playerSet -> playerSet.contains(p));
+    }
+
+    /**
+     * Get the island the player is on if they have island chat on there
+     * @param player - player
+     * @return the island, or empty if the player's messages do not go to island chat
+     */
+    public Optional<Island> getActiveIslandChat(Player player) {
+        return addon.getIslands().getIslandAt(player.getLocation())
+                .filter(islandChatters.keySet()::contains)
+                .filter(i -> islandChatters.get(i).contains(player));
     }
 
     /**

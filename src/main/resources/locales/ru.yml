@@ -19,6 +19,9 @@ chat:
       spy-on: <green>Слежка за командным чатам включена.</green>
       spy-off: <red>Слежка за командным чатам отключена.</red>
       syntax: <red>[team-chat-spy]</red> <green>[name]</green><dark_gray>:</dark_gray> <white>[message]</white>
+  placeholders:
+    chat-on: "Включен"
+    chat-off: "Отключен"
   island-chat:
     description: включает/отключает островной чат
     island-on: <green>Островной чат включен.</green>

@@ -15,6 +15,9 @@ chat:
       spy-on: <green>Takım sohbetlerini artık görebiliyorsun.</green>
       spy-off: <red>Takım sohbetlerini artık göremiyorsun.</red>
       syntax: <red>[team-chat-spy]</red> <green>[name]</green><dark_gray>:</dark_gray> <white>[message]</white>
+  placeholders:
+    chat-on: "Açık"
+    chat-off: "Kapalı"
   island-chat:
     description: "ada sohbetini açar/kapatır"
     island-on: <green>Ada sohbeti aktifleştirildi.</green>

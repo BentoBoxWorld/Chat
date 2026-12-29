@@ -15,6 +15,9 @@ chat:
       spy-on: <green>チームチャットスパイ オン.</green>
       spy-off: <red>チームチャットスパイ オフ.</red>
       syntax: <red>[team-chat-spy]</red> <green>[name]</green><dark_gray>:</dark_gray> <white>[message]</white>
+  placeholders:
+    chat-on: "オン"
+    chat-off: "オフ"
   island-chat:
     description: アイランドチャットのオン/オフを切り替えます
     island-on: <green>アイランドチャット オン.</green>

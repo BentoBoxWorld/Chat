@@ -16,6 +16,9 @@ chat:
       spy-on: <green>Šmírování týmových chatů zapnuto</green>
       spy-off: <red>Šmírování týmových chatů vypnuto</red>
       syntax: "<red>[team-chat-spy]</red> <dark_red>[name]</dark_red>: [message]"
+  placeholders:
+    chat-on: "Zapnut"
+    chat-off: "Vypnut"
   island-chat:
     description: "Přepnout chat na ostrově zapnuto/vypnuto"
     island-on: <green>Chat na ostrově zapnut</green>

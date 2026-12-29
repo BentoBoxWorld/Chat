@@ -14,6 +14,9 @@ chat:
       spy-on: <green>Szpiegowanie czatu drużynowego włączone.</green>
       spy-off: <red>Szpiegowanie czatu drużynowego wyłączone.</red>
       syntax: <red>[team-chat-spy]</red> <green>[name]</green><dark_gray>:</dark_gray> <white>[message]</white>
+  placeholders:
+    chat-on: "Włączony"
+    chat-off: "Wyłączony"
   island-chat:
     description: "włącza/wyłącza czat wyspy"
     island-on: <green>Czat wyspy włączony.</green>
